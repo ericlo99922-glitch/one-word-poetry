@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一字成詩</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4efe3;color:#263b32;font:18px/1.6 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:clamp(22px,5vw,64px) 18px}header{margin-bottom:26px}small{letter-spacing:.2em;color:#315f4b;font-weight:700}h1,h2,.verse{font-family:"Noto Serif TC","PMingLiU",serif}h1{font-size:clamp(3rem,9vw,5rem);line-height:1.08;margin:.15em 0}p{margin:.5em 0;color:#42554a}.grid{display:grid;gap:18px;grid-template-columns:1.05fr 1fr}.box{border:1px solid #c8ccbb;background:#fffdf5;border-radius:17px;padding:clamp(16px,3vw,26px)}label{font-weight:750}textarea{display:block;width:100%;min-height:112px;resize:vertical;font:inherit;padding:12px;border:1px solid #8a9a8a;border-radius:9px;margin:9px 0;color:#263b32;background:white}button{font:inherit;padding:.52em .9em;min-height:44px;border-radius:8px;border:1px solid #234b3b;color:#fff;background:#234b3b;cursor:pointer}button.secondary,button.example{color:#234b3b;background:transparent}button.example{margin:4px 4px 4px 0;padding:.25em .55em}[hidden]{display:none!important}button:focus-visible,textarea:focus-visible{outline:3px solid #ad5428;outline-offset:3px}h2{margin:0;font-size:1.5rem}.verse{margin:13px 0 18px;font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.75;letter-spacing:.06em;color:#222e24;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}footer{margin-top:18px;font-size:.87rem;color:#4b5b51}#message{min-height:1.5em;font-size:.9rem}#copyBox{min-height:126px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><small>七言小詩 · 課堂練習</small><h1>一字成詩</h1><p>一個字是一個題目，一段話也可以是一首詩的起點。</p></header>
+<div class="grid"><form id="form" class="box"><label for="idea">寫下你想作詩的題目</label><textarea id="idea" placeholder="例如：茶、希望，或「下班後陪家人散步，平凡也很幸福」" maxlength="500"></textarea>
+<div><button type="button" class="example" data-example="茶">茶</button><button type="button" class="example" data-example="希望">希望</button><button type="button" class="example" data-example="下班後陪家人散步，平凡也很幸福">陪家人散步</button></div>
+<div class="actions"><button type="submit">幫我作詩</button></div><p id="message" aria-live="polite"></p></form>
+<section class="box" aria-labelledby="title"><h2 id="title">你的詩</h2><p id="theme">明朗樂觀，四句、每句七字。</p><div class="verse" id="poem" aria-live="polite">先輸入題目，再按「幫我作詩」。</div><div id="controls" class="actions" hidden><button type="button" class="secondary" id="copy">複製詩句</button><button type="button" class="secondary" id="prompt">複製精細改寫指令</button></div><textarea id="copyBox" aria-label="可手動複製的文字" hidden readonly></textarea></section></div>
+<footer>離線版依關鍵字選意象、組成七字四句，不上傳文字，不保證近體詩平仄。想讓長文細節都入詩，可複製改寫指令到 ChatGPT。</footer></main>
+<script>
+"use strict";
+const bank=[["努力與希望",["希望","勇氣","努力","堅持","放棄","學習","進步","挫折","夢想","重來","上課","新","勇"],[["霜盡山前見曙光","一程風雨一程香","莫愁腳下千回路","且看春潮到遠方"],["長夜將闌見曙光","微燈不滅照書房","今日多添一分力","明朝自有滿庭芳"]]],["家人與朋友",["家人","團圓","家","太太","孩子","朋友","友情","陪伴","家鄉","回家"],[["小院歸來飯菜香","一窗燈火照家堂","平生最喜尋常話","笑語催開滿室芳"],["故人相見話偏長","一盞清茶共暖陽","縱有浮雲遮遠樹","攜行何處不春光"]]],["春光與山水",["春天","春","櫻花","花","山水","山","海","雨後","散步","日出","早晨","風","雨"],[["雨過青山送曉光","溪聲一路入花香","閒來且向小橋去","看取春風滿野芳"],["遠水微波映曉光","新晴一徑落花香","慢行不必追飛鳥","自有清風到身旁"]]],["茶香與閒情",["喝茶","茶","茶香","烏龍","茶湯","午後","靜心","慢"],[["一壺春水試新香","半盞清甘潤肺腸","莫道浮生無好景","窗前已是滿斜陽"],["茶煙輕起帶微香","細聽松風過短牆","往事且留杯底靜","明朝還有好晴光"]]],["旅途與遠方",["旅行","出發","旅","遠方","去日本","日本","高鐵","台中","出門","車窗"],[["曉起收囊赴遠方","一窗晴色一程光","不須數盡千重嶺","處處新晴有野芳"],["雲開驛路見晴光","行到溪橋草木香","莫趕浮雲催腳步","慢看山色入斜陽"]]],["球場與好心情",["高爾夫","打球","球場","球","草地","揮桿","台豐"],[["綠草無邊接曉光","一桿輕送過池塘","得失且隨風散去","回頭笑看滿山陽"],["清晨球道沐晴光","幾個知交共笑忙","不為一桿愁半日","且將山色入行囊"]]],["音樂與歡心",["演唱會","音樂","伍佰","古典","長笛","旋律","樂","唱歌"],[["一曲清音入晚窗","微風和月滿書房","倦時且把心弦放","明日重聽又韻長"],["弦聲細起過迴廊","一曲悠然伴月光","舊事不妨隨拍遠","新歌唱到滿庭芳"]]],["迎向光亮",["晴","光","喜","笑","好","福","未來","明天","開心"],[["清晨抬眼見晴光","一縷清風入小窗","不問浮雲何處去","且將今日種芬芳"],["笑看朝霞染短牆","清風一路送微香","莫將昨日遮今日","且趁春晴向遠方"]]]];const by=id=>document.getElementById(id);let previous="",version=0,last=[];const punctuation=["，","。","，","。"];
+function build(value,index=0){
+ const input=value.trim(); if(!input)throw Error("請先輸入一個字或一段話。");
+ const normalized=input.toLowerCase();let best=null,high=0;
+ for(const item of bank){const score=item[1].reduce((n,k)=>n+(normalized.includes(k)?k.length*k.length:0),0);if(score>high){high=score;best=item;}}
+ let theme,lines;
+ if(best){theme=best[0];lines=best[2][index%best[2].length].slice();}
+ else{
+ const han=Array.from(input.match(/[\p{Script=Han}]+/u)?.[0]??"");const key=han.slice(0,2).join("");
+ theme=key?"從「"+key+"」出發":"迎向光亮";
+ lines=bank.at(-1)[2][index%2].slice();
+ if(key)lines[0]=han.length===1?"且將"+key+"字寄晨光":"且將"+key+"寄晨光";
+ }
+ if(lines.some(line=>Array.from(line).length!==7)||lines.length!==4)throw Error("詩句格式未通過檢查。");
+ return {theme,lines};
+}
+by("form").addEventListener("submit",e=>{
+ e.preventDefault();const value=by("idea").value.trim();const status=by("message");by("copyBox").hidden=true;
+ try{const i=value===previous?version+1:0;const out=build(value,i);previous=value;version=i;last=out.lines.map((x,j)=>x+punctuation[j]);
+ by("title").textContent="題："+(value.length<=13?value:value.slice(0,12)+"…");by("theme").textContent="取意："+out.theme;
+ by("poem").replaceChildren(...last.map(line=>{const d=document.createElement("div");d.textContent=line;return d;}));
+ by("controls").hidden=false;status.textContent="已成詩。再按一次可換一首。";
+ }catch(err){status.textContent=err.message;}
+});
+for(const button of document.querySelectorAll("[data-example]"))button.addEventListener("click",()=>{by("idea").value=button.dataset.example;by("form").requestSubmit();});
+async function copy(text){try{await navigator.clipboard.writeText(text);by("message").textContent="已複製。";}catch{const box=by("copyBox");box.value=text;box.hidden=false;box.focus();box.select();by("message").textContent="請從文字框手動複製。";}}
+by("copy").addEventListener("click",()=>copy(last.join("\n")));
+by("prompt").addEventListener("click",()=>copy("依下列題意，寫一首繁體中文、正面樂觀的七言絕句。四句，每句恰好七個漢字，不計標點；第二、四句押同韻，盡量符合近體詩平仄。以題意的具體情景入詩，不要只喊口號。只輸出詩句。\n題意："+previous));
+</script></body></html>
